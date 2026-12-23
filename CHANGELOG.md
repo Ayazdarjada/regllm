@@ -14,6 +14,8 @@ All notable changes to this project are recorded here.
 
 ### Fixed
 
+- `regllm export` refuses an output folder that is the folder holding the records, instead of writing there and suggesting the records be deleted.
+
 - The sentence splitter no longer breaks after "U.S.C." and "C.F.R." in citations such as "15 U.S.C. Section 78o" (#181).
 - The `fetch` and `build` help now lists the `lexcore` source, and the help test asserts every source in the registry appears in the help (#183).
 - `RecordIndex.resolve` finds the record when the prompt is a single user message object, not only a list of messages (#187).

@@ -527,7 +527,16 @@ def _load_records(path: Path) -> list[Record]:
 
 def _cmd_export(args: argparse.Namespace) -> int:
     _check_out_dir(args.out)
+
+    if args.out.resolve() == _records_path(args.records).resolve().parent:
+        raise RegllmError(
+            f"-o {args.out} is the folder that holds the records file; "
+            "export into a separate folder, "
+            f"for example -o {args.out / 'export' / args.to}"
+        )
+
     records = _load_records(args.records)
+
     _warn_position(
         [r for r in records if args.split == "all" or r.split == args.split], "exporting"
     )
